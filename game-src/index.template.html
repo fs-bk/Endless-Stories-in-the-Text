@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ecdf">
+  <meta name="description" content="字里千秋：在人类文明的长卷里练习汉语拼音与键盘打字。三卷二十一幕，读史、敲拼音、写自己的文明故事。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b4674d'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='41' font-family='KaiTi,SimSun,serif' font-weight='700' fill='%23fbf2e3'%3E字%3C/text%3E%3C/svg%3E">
+  <title>字里千秋 · 从篝火到星海的拼音文明史</title>
+  <style>
+/*__STYLES__*/
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="字里千秋 · 回到文明长卷首页">
+        <span class="brand-seal" aria-hidden="true">字</span>
+        <span class="brand-text">
+          <span class="brand-name">字里千秋</span>
+          <span class="brand-sub">PINYIN ODYSSEY</span>
+        </span>
+      </button>
+
+      <nav class="site-nav" aria-label="主导航">
+        <button class="nav-link" type="button" data-nav="journey">文明长卷</button>
+        <button class="nav-link" type="button" data-nav="codex">汉字图鉴</button>
+        <button class="nav-link" type="button" data-nav="leaderboard">总分榜</button>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="配乐：开" title="开关配乐">
+          <span class="icon-on" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="16.5" cy="16" r="2.8"/></svg>
+          </span>
+          <span class="icon-off" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="16.5" cy="16" r="2.8"/><path d="m3 3 18 18"/></svg>
+          </span>
+          <span class="tool-label" id="musicLabel">配乐</span>
+        </button>
+        <button class="tool-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="声音：开" title="开关提示音">
+          <span class="icon-on" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+          <span class="icon-off" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+          </span>
+          <span class="tool-label" id="soundLabel">声音</span>
+        </button>
+        <button class="tool-btn tool-btn--icon" id="helpBtn" type="button" aria-label="玩法说明" title="玩法说明">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 0 1 4.6 1c0 1.7-2.3 1.9-2.3 3.5"/><circle cx="12" cy="17.1" r=".8" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">字里千秋 <span>· 拼音与键盘的文明长卷</span></div>
+        <p class="footer-note">内容灵感参考尤瓦尔·赫拉利《人类简史》与通行世界史读本，全部游戏文字为原创改写。进度与总分榜只保存在这台设备的浏览器里，不上传任何数据，也不需要联网。</p>
+      </div>
+      <div class="footer-tags" aria-label="游戏信息">
+        <span class="footer-tag">3 卷 · {{EVENT_COUNT}} 幕</span>
+        <span class="footer-tag">{{UNIQUE_CHARS}} 字图鉴</span>
+        <span class="footer-tag">单文件离线可玩</span>
+        <span class="footer-tag">约 30–45 分钟</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal modal--howto" id="howtoDialog" aria-labelledby="howtoTitle">
+    <div class="modal__body">
+      <button class="modal__close" type="button" data-close-dialog aria-label="关闭玩法说明">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <span class="modal__eyebrow">HOW TO PLAY</span>
+      <h2 class="modal__title" id="howtoTitle">怎样走过这一卷</h2>
+      <p class="modal__lead">这是一个用拼音打字推动故事的游戏。你不必赶路，只需看清每个字上方的拼音，再敲下对应的字母。</p>
+
+      <ol class="howto-steps">
+        <li class="howto-step">
+          <span class="howto-step__no">1</span>
+          <div>
+            <h3>先读题记，不计时</h3>
+            <p>每幕先读历史与「史官笔记」。读完后按 <kbd>Enter</kbd> 或点击「落笔开始」，计时才启动。</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step__no">2</span>
+          <div>
+            <h3>照着拼音敲字母</h3>
+            <p>不用输入声调，也不用按空格。拼音里的 <kbd>ü</kbd> 用 <kbd>V</kbd> 输入。字和拼音会随进度变色：<b class="ink-done">墨绿</b>是已落笔，<b class="ink-current">陶土色</b>是正在写，<b class="ink-todo">灰蓝</b>是待落笔。建议先把输入法切到英文。</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step__no">3</span>
+          <div>
+            <h3>限时之内，落笔成章</h3>
+            <p>计时从落笔开始，最后一个字母敲对即停表。限时按字数、拼音长度与难度计算。超时仍可写完，但本幕记 0 分。按 <kbd>Esc</kbd> 可暂停。</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step__no">4</span>
+          <div>
+            <h3>按 Enter，才续写下一幕</h3>
+            <p>每幕写完后，须按 <kbd>Enter</kbd>（或点击继续按钮）才进入下一幕。合上最后一幕，成绩便写入本机总分榜。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="score-rule">
+        <h3>计分，只看节约了多少时间</h3>
+        <span class="score-rule__formula">单幕得分 = (1 − 实际用时 ÷ 限时) × 100，向下取整；超时记 0 分。</span>
+        <p><b>每节约 1% 的限时时间，得 1 分。</b>例如限时 02:00、实际用时 01:30，节约 25%，得 25 分。共 {{EVENT_COUNT}} 幕，总分满分 {{MAX_SCORE}} 分。</p>
+        <p>限时（秒）= 8 + 难度 × 4 + 汉字数 × 1.42 + 拼音字母数 × 0.18，再向上取整到 5 秒。</p>
+        <p>同分时总用时更短者在前；仍相同，则正确率更高者在前。正确率只作参考，不直接加减分。</p>
+      </div>
+
+      <ul class="howto-footnotes">
+        <li><b>关于图鉴：</b>汉字图鉴按每一幕分类，每类之下按拼音字母 A→Z 排列，同音按声调排序；多音字按本幕读音标注。图鉴中的拼音默认显示，也可以一键隐藏自测。每一幕左侧的方框都可以勾选，勾选两幕或更多幕后点击「合并查看」，便能得到一个跨幕合并的图鉴。</li>
+        <li><b>关于注音：</b>普通话读音按本幕语境标注，轻声词按规范标为轻声；“一”“不”保留本调，不标语流变调。</li>
+        <li><b>关于配乐：</b>每一幕都有一首原创的时代风格程序化配乐，例如蒸汽时代的工业进行曲、太空时代的合成氛围曲；全部由浏览器即时合成，不使用任何商业游戏或受版权保护的录音。可在页面顶部或章节进度条开关配乐，暂停面板可调节音量。</li>
+        <li><b>关于暂停与存档：</b>切到别的页面会自动暂停并保存在本机，回来时按 Esc 接着写。刷新或关闭页面，也不会丢掉已经敲下的进度。</li>
+        <li><b>关于榜单：</b>总分榜是本机榜，只记录这台设备上的完整长卷成绩，最多保留前 30 名；可在总分榜页清空。</li>
+      </ul>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" data-close-dialog>知道了，去落笔</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--pause" id="pauseDialog" aria-labelledby="pauseTitle">
+    <div class="modal__body pause-body" id="pauseBody" data-tone="sage">
+      <div class="pause-icon" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <span class="modal__eyebrow" style="justify-content:center">PAUSED</span>
+      <h2 class="modal__title" id="pauseTitle">先歇一口气</h2>
+      <p class="pause-copy" id="pauseCopy">计时已经停住，回来时从这一笔继续。</p>
+      <div class="pause-current">
+        <span id="pauseEventName">第 01 幕 · 语言的火种</span>
+        <span id="pauseElapsed">已用时 00:00.0</span>
+      </div>
+      <div class="pause-music">
+        <div class="pause-music__head">
+          <label for="musicVolume">配乐音量</label>
+          <span id="pauseTrackName">炉火与故事</span>
+        </div>
+        <div class="pause-music__row">
+          <span class="pause-music__edge" aria-hidden="true">小</span>
+          <input id="musicVolume" type="range" min="0" max="100" step="1" value="60" aria-label="配乐音量">
+          <span class="pause-music__edge" aria-hidden="true">大</span>
+          <output id="musicVolumeLabel" for="musicVolume">60%</output>
+        </div>
+        <div class="pause-music__file">
+          <span class="pause-music__file-copy" id="customMusicStatus">本幕使用原创配乐</span>
+          <span class="pause-music__file-actions">
+            <button class="btn btn--ghost btn--small" id="customMusicPick" type="button" title="选择本机音频文件（MP3、M4A、OGG、WAV 等），仅保存在这次打开的页面里">载入本机音乐</button>
+            <button class="btn btn--quiet btn--small" id="customMusicClear" type="button" hidden>恢复原创</button>
+          </span>
+          <input id="customMusicInput" type="file" accept="audio/*" class="sr-only" tabindex="-1" aria-hidden="true">
+        </div>
+      </div>
+      <div class="pause-actions">
+        <button class="btn btn--primary btn--large" id="resumeBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"/></svg>
+          继续落笔 <span class="kbd kbd--light">Esc</span>
+        </button>
+        <button class="btn btn--ghost" id="restartEventBtn" type="button">重开本幕（计时清零）</button>
+        <button class="btn btn--ghost" id="leavePlayBtn" type="button">暂存并返回首页</button>
+      </div>
+      <p class="pause-note">已用的时间与已敲对的字都会保留；回来后按 Esc 继续。</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal__body modal__body--tight">
+      <span class="modal__eyebrow">CONFIRM</span>
+      <h2 class="modal__title" id="confirmTitle">确认</h2>
+      <p class="confirm-copy" id="confirmCopy"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="confirmCancel" type="button">取消</button>
+        <button class="btn btn--danger" id="confirmOk" type="button">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--char" id="charDialog" aria-label="汉字详情">
+    <div class="modal__body modal__body--tight" id="charDialogBody"></div>
+  </dialog>
+
+  <dialog class="modal modal--record" id="recordDialog" aria-label="成绩单">
+    <div class="modal__body modal__body--tight" id="recordDialogBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="srStatus" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:sans-serif;">《字里千秋》需要启用 JavaScript 才能游玩，请启用后刷新页面。</div>
+  </noscript>
+
+  <script>
+/*__CONTENT__*/
+  </script>
+  <script>
+/*__SCENES__*/
+  </script>
+  <script>
+/*__MUSIC__*/
+  </script>
+  <script>
+/*__APP__*/
+  </script>
+</body>
+</html>
