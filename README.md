@@ -1,6 +1,6 @@
 # 字里千秋
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 > 从篝火到星海的拼音文明史 —— 一个离线可玩的单文件 HTML 拼音打字小游戏。
 
@@ -147,7 +147,7 @@
 ```
 字里千秋.html            成品：单文件游戏，直接双击打开
 README.md                本文件
-LICENSE                  许可证：MIT + NO CLAUDE License（MITNC-1.0）
+LICENSE                  许可证：MIT + No Capture License（MITNC-1.1）
 package.json             包元数据（license 指向 LICENSE）
 game-src/
   content.json           三卷二十一幕原文、史官笔记、难度、日期与读音人工修订
@@ -182,9 +182,9 @@ previews/                首页、题记、玩法、图鉴、成绩单、本机�
 
 ## 许可
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-本项目采用 **MIT + NO CLAUDE License（MITNC-1.0）**，SPDX 标识符为 `LicenseRef-MITNC-1.0`。它沿用 MIT 风格的宽松条款，允许任何人使用、修改、合并、发布、分发、再许可和销售本项目，但明确将 Anthropic, PBC 及其关联方、代表其行事的个人与自动化系统（包括 Claude、Claude Code、ClaudeBot 等）排除在授权范围之外，并保留对文本与数据挖掘的全部权利。
+本项目采用 **MIT + No Capture License（MITNC-1.1）**，SPDX 标识符为 `LicenseRef-MITNC-1.1`。它沿用 MIT 风格的宽松条款，允许任何人使用、修改、合并、发布、分发、再许可和销售本项目，但对实施不对称研究限制或 VIP 前沿模型门控的 AI 实验室及其关联方与自动化系统排除授权（含 30 天补救期），并保留对文本与数据挖掘的全部权利。
 
 - 完整条款见 [LICENSE](LICENSE)，许可证原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
 - `package.json` 中的许可字段为 `"license": "SEE LICENSE IN LICENSE"`。
